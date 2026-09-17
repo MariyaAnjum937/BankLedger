@@ -1,7 +1,7 @@
 const userModel = require('../models/user.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-
+const emailService = require('../services/email.service');
 
 async function userRegisterController(req, res){
     const {email, name, password} = req.body;
@@ -23,6 +23,7 @@ async function userRegisterController(req, res){
     const token = jwt.sign({userID : user._id}, process.env.JWT_SECRET);
     res.cookie("token", token);
 
+    await emailService.sendRegistrationEmail(user.email, user.name);
     return res.status(201).json({
         user : {
             _id : user._id,
@@ -32,6 +33,8 @@ async function userRegisterController(req, res){
         token : token
         
     })
+
+    
 }
 
 
