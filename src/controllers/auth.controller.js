@@ -35,7 +35,40 @@ async function userRegisterController(req, res){
 }
 
 
+async function userLoginController(req, res){
+    const {email, password} = req.body;
+
+    const userExists = await userModel.findOne({email}).select("+password");
+
+    if(!userExists){
+        return res.status(401).json({
+            message : 'no user found'
+        })
+    }
+
+    const isMatch = await bcrypt.compare(password, userExists.password);
+    if(!isMatch){
+        return res.status(401).json({
+            message : 'invalid credentials'
+        })
+    }
+
+    const token = jwt.sign({id : userExists._id,}, process.env.JWT_SECRET);
+    res.cookie("token", token);
+
+    return res.status(201).json({
+        message : 'login successful.',
+        user : {
+            name : userExists.name,
+            email : userExists.email,
+        },
+        token : token
+    })
+}
+
+
 
 module.exports = {
-    userRegisterController
+    userRegisterController,
+    userLoginController
 }
