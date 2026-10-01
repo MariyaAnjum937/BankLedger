@@ -39,13 +39,167 @@ const sendEmail = async (to, subject, text, html) => {
     }
 }; 
 
+
 async function sendRegistrationEmail(userEmail, name) {
     const subject = 'Welcome to Backend Ledger!';
-    const text = `Hello ${name},\n\nThank you for registering at Backend Ledger. We're excited to have you on board!\n\nBest regards,\nThe Backend Ledger Team`;
-    const html = `<p>Hello ${name},</p><p>Thank you for registering at Backend Ledger. We're excited to have you on board!</p><p>Best regards,<br>The Backend Ledger Team</p>`;
+
+    const text = `Hello ${name},
+
+Thank you for registering at Backend Ledger. We're excited to have you on board!
+
+Best regards,
+The Backend Ledger Team`;
+
+    const html = `
+        <div style="
+            margin: 0;
+            padding: 40px 20px;
+            background-color: #f4f7fb;
+            font-family: Arial, Helvetica, sans-serif;
+        ">
+            <div style="
+                max-width: 600px;
+                margin: auto;
+                background-color: #ffffff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            ">
+
+                <!-- Header -->
+                <div style="
+                    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+                    padding: 30px;
+                    text-align: center;
+                    color: white;
+                ">
+                    <h1 style="
+                        margin: 0;
+                        font-size: 28px;
+                    ">
+                        Backend Ledger
+                    </h1>
+
+                    <p style="
+                        margin: 8px 0 0;
+                        font-size: 14px;
+                        opacity: 0.9;
+                    ">
+                        Your finances, organized.
+                    </p>
+                </div>
+
+                <!-- Content -->
+                <div style="padding: 35px 30px;">
+
+                    <h2 style="
+                        color: #1f2937;
+                        margin-top: 0;
+                    ">
+                        Welcome, ${name}! 👋
+                    </h2>
+
+                    <p style="
+                        color: #4b5563;
+                        font-size: 16px;
+                        line-height: 1.6;
+                    ">
+                        Thank you for registering at
+                        <strong style="color: #4f46e5;">
+                            Backend Ledger
+                        </strong>.
+                        We're excited to have you on board!
+                    </p>
+
+                    <!-- Highlight box -->
+                    <div style="
+                        margin: 25px 0;
+                        padding: 18px;
+                        background-color: #eef2ff;
+                        border-left: 4px solid #4f46e5;
+                        border-radius: 6px;
+                    ">
+                        <p style="
+                            margin: 0;
+                            color: #3730a3;
+                            font-size: 15px;
+                        ">
+                            🎉 Your account has been successfully created.
+                        </p>
+                    </div>
+
+                    <p style="
+                        color: #4b5563;
+                        font-size: 15px;
+                        line-height: 1.6;
+                    ">
+                        You can now start using Backend Ledger to manage
+                        and keep track of your financial records.
+                    </p>
+
+                    <!-- Button -->
+                    <div style="
+                        text-align: center;
+                        margin: 30px 0;
+                    ">
+                        <a href="#"
+                           style="
+                               display: inline-block;
+                               padding: 13px 28px;
+                               background-color: #4f46e5;
+                               color: #ffffff;
+                               text-decoration: none;
+                               border-radius: 7px;
+                               font-weight: bold;
+                               font-size: 15px;
+                           ">
+                            Get Started 🚀
+                        </a>
+                    </div>
+
+                    <p style="
+                        color: #6b7280;
+                        font-size: 14px;
+                        line-height: 1.5;
+                    ">
+                        If you didn't create this account, you can safely
+                        ignore this email.
+                    </p>
+
+                </div>
+
+                <!-- Footer -->
+                <div style="
+                    background-color: #f9fafb;
+                    padding: 20px;
+                    text-align: center;
+                    border-top: 1px solid #e5e7eb;
+                ">
+                    <p style="
+                        margin: 0;
+                        color: #9ca3af;
+                        font-size: 13px;
+                    ">
+                        © 2026 Backend Ledger
+                    </p>
+
+                    <p style="
+                        margin: 6px 0 0;
+                        color: #9ca3af;
+                        font-size: 12px;
+                    ">
+                        The Backend Ledger Team
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    `;
 
     await sendEmail(userEmail, subject, text, html);
 }
+
+
 
 
 module.exports = {

@@ -33,6 +33,10 @@ const accountSchema = new mongoose.Schema(
   }
 );
 
-const Account = mongoose.model("Account", accountSchema);
+accountSchema.index({
+  user : 1, status : 1
+})
 
-module.exports = Account;
+const accountModel = mongoose.model("Account", accountSchema);
+
+module.exports = accountModel;
