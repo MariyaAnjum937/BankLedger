@@ -6,12 +6,7 @@ const accountSchema = new mongoose.Schema(
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
-    },
-
-    balance: {
-      type: Number,
-      default: 0,
-      min: 0,
+      index : true
     },
 
     currency: {
