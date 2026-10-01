@@ -31,7 +31,7 @@ const authMiddleware = async (req, res, next) => {
         console.log("USER ID:", decoded.id);
         
         // 5. Find user from database
-        const user = await userModel.findById(decoded.userId);
+        const user = await userModel.findById(decoded.id);
         console.log("FOUND USER:", user);
         // 6. User doesn't exist
         if (!user) {
