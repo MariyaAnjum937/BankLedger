@@ -23,9 +23,9 @@ const transactionSchema = new mongoose.Schema(
         },
 
         status: {
-            type: String,
-            enum: ["pending", "completed", "failed", "reversed"],
-            default: "pending"
+        type: String,
+        enum: ["PENDING", "COMPLETED", "FAILED"],
+        default: "PENDING"
         },
 
         idempotencyKey: {

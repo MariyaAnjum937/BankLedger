@@ -21,6 +21,13 @@ const userSchema = new mongoose.Schema({
         required : [true,  "password is required"],
         minlength : [8, "characters exceeded the maximum range 8"],
         select : false
+    },
+
+    systemUser : {
+        type : Boolean,
+        default : false,
+        immutable : true,
+        select : false
     }
 },
 {
