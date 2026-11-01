@@ -3,6 +3,8 @@ const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 const tokenBlackListModel = require("../models/blackList.model");
 
+const JWT_SECRET = process.env.JWT_SECRET || "bankledger-dev-secret";
+
 
 async function authMiddleware(req, res, next) {
 
@@ -24,7 +26,7 @@ async function authMiddleware(req, res, next) {
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, JWT_SECRET);
 
         const user = await userModel.findById(decoded.userId);
 
@@ -66,7 +68,7 @@ async function authSystemUserMiddleware(req, res, next) {
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, JWT_SECRET);
 
         const user = await userModel.findById(decoded.userId).select("+systemUser");
 

@@ -18,8 +18,8 @@ const accountSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["active", "inactive", "frozen"],
-      default: "active",
+      enum: ["ACTIVE", "INACTIVE", "FROZEN"],
+      default: "ACTIVE",
       required: true,
     },
   },
